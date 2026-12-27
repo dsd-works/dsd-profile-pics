@@ -1,0 +1,61 @@
+@font-face { font-family: "DSDW Monogram Sans"; src: url("../fonts/monogram-sans.ttf"); font-weight: 700; }
+@font-face { font-family: "DSDW Monogram Serif"; src: url("../fonts/monogram-serif.ttf"); font-weight: 700; }
+@font-face { font-family: "DSDW Monogram Rounded"; src: url("../fonts/monogram-rounded.ttf"); font-weight: 700; }
+@font-face { font-family: "DSDW Monogram Mono"; src: url("../fonts/monogram-mono.ttf"); font-weight: 700; }
+
+.dsdw-avatar {
+	--dsdw-accent: var(--wp-admin-theme-color, #2271b1);
+	margin: 2em 0;
+	max-width: 1000px;
+	scroll-margin-top: 48px;
+}
+.dsdw-avatar [hidden] { display: none !important; }
+.dsdw-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
+.dsdw-preview { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 20px; box-sizing: border-box; }
+.dsdw-preview-images { display: flex; align-items: flex-end; gap: 12px; }
+.dsdw-preview-images img { background: #f0f0f1; object-fit: cover; }
+.dsdw-preview-large { width: 160px; height: 160px; border-radius: 4px; }
+.dsdw-preview-small { width: 48px; height: 48px; border-radius: 50%; }
+.dsdw-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dsdw-status { min-height: 1.5em; font-weight: 600; }
+.dsdw-status.is-error, .dsdw-problem { color: #b32d2e; }
+
+.dsdw-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 20px; }
+.dsdw-choice { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 16px; box-sizing: border-box; background: #fff; border: 1px solid #8c8f94; border-radius: 4px; font-weight: 600; }
+.dsdw-choice input { margin: 0; flex: none; }
+.dsdw-choice:has(input:checked) { border-color: var(--dsdw-accent); box-shadow: inset 0 0 0 1px var(--dsdw-accent); }
+
+.dsdw-crop { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
+.dsdw-crop-area { width: 280px; height: 280px; max-width: 100%; cursor: grab; touch-action: none; border-radius: 4px; background: #f0f0f1; }
+.dsdw-crop-area:active { cursor: grabbing; }
+.dsdw-crop-controls { flex: 1 1 200px; }
+.dsdw-crop-controls label { display: block; }
+.dsdw-crop-controls input[type="range"] { width: 100%; max-width: 280px; }
+
+#dsdw-avatar .dsdw-panel legend { font-size: 13px; line-height: 1.5; font-weight: 600; padding: 0 0 6px; }
+.dsdw-style { display: inline-flex; align-items: center; gap: 6px; margin: 0 20px 10px 0; font-size: 16px; }
+.dsdw-style input { margin: 0; }
+.dsdw-style-sans span { font-family: "DSDW Monogram Sans", sans-serif; }
+.dsdw-style-serif span { font-family: "DSDW Monogram Serif", serif; }
+.dsdw-style-rounded span { font-family: "DSDW Monogram Rounded", sans-serif; }
+.dsdw-style-mono span { font-family: "DSDW Monogram Mono", monospace; }
+.dsdw-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.dsdw-swatch { width: 44px; height: 44px; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 4px; font-size: 18px; font-weight: 700; cursor: pointer; }
+.dsdw-colors { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.dsdw-colors input { width: 44px; height: 36px; padding: 2px; margin-right: 16px; }
+
+.dsdw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; margin-top: 12px; }
+.dsdw-portrait { position: relative; display: block; }
+.dsdw-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 4px; }
+.dsdw-portrait input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.dsdw-portrait input:checked + img { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--dsdw-accent); }
+.dsdw-portrait input:focus-visible + img,
+.dsdw-swatch:focus-visible { outline: 3px solid #1d2327; outline-offset: 5px; }
+
+@media (max-width: 782px) {
+	.dsdw-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+	.dsdw-avatar #dsdw-search { width: 100%; box-sizing: border-box; }
+}
+@media (max-width: 480px) {
+	.dsdw-choices { grid-template-columns: minmax(0, 1fr); }
+}

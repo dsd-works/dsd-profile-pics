@@ -1,0 +1,8 @@
+# Artwork and fonts
+
+All artwork is original to this plugin and licensed GPL-2.0-or-later, like the code.
+
+- **Portraits** (`assets/portraits/`): drawn from scratch as vector shapes in code by Claude, an AI model by Anthropic, for DSD Works on 2026-12-27. They are not based on real people, and no third-party artwork, photos, fonts or image generators were used. The SVG files in `assets/portraits/svg/` are the source; the PNG files are rendered from them.
+- **Neutral icon** (`assets/neutral/`): made the same way. `neutral.svg` is the source.
+
+The monogram fonts are modified subsets of Inter, Noto Serif, Comfortaa and JetBrains Mono, under the SIL Open Font License 1.1. See `assets/fonts/OFL.txt`.
