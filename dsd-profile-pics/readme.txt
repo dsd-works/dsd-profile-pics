@@ -1,5 +1,5 @@
 === DSD Profile Pics – Local Avatars & Gravatar Alternative ===
-Contributors: dsdworks
+Contributors: idxbydesign
 Tags: avatar, profile picture, gravatar, local avatars, privacy
 Requires at least: 6.5
 Tested up to: 7.2
