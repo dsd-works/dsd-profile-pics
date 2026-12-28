@@ -10,7 +10,7 @@ Requires WordPress 6.5 and PHP 8.1 or newer.
 
 ## Install
 
-1. [Download the latest ZIP](https://github.com/dsd-works/avatar-manager/raw/main/downloads/dsd-profile-pics.zip).
+1. [Download the latest ZIP](https://github.com/dsd-works/dsd-profile-pics/raw/main/downloads/dsd-profile-pics.zip).
 2. In your dashboard, go to Plugins > Add New Plugin > Upload Plugin, choose the ZIP and activate it.
 3. Go to Settings > DSD Profile Pics to choose the default avatar and what people can pick.
 
