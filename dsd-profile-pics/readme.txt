@@ -4,7 +4,7 @@ Tags: avatar, profile picture, gravatar, local avatars, privacy
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ DSD Profile Pics keeps every avatar on your own site. People pick one of three k
 
 * **Upload a photo.** JPEG, PNG or WebP. Drag and zoom to crop it.
 * **Create a monogram.** One to three characters, four lettering styles and any readable color pair.
-* **Choose a portrait.** Twelve illustrated portraits, searchable by description.
+* **Choose a portrait.** Illustrated portraits, searchable by description.
 
 The preview changes as they work, and nothing is stored until they save.
 
@@ -85,9 +85,14 @@ A theme or plugin may contain a fixed Gravatar address instead of using WordPres
 1. Choosing a portrait on the profile screen.
 2. Creating a monogram.
 3. Cropping a photo.
-4. The settings screen.
+4. Choosing what new users start with.
 
 == Changelog ==
+
+= 1.2.0 =
+* New look for the settings screen and the avatar editor.
+* The default avatar setting shows what each option looks like.
+* Photos can be dropped onto the editor.
 
 = 1.1.0 =
 * New name: DSD Profile Pics. It was DSD Works Avatar Manager.

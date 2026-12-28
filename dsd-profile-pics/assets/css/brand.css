@@ -1,0 +1,84 @@
+/*
+ * DSD Works look for WordPress screens: fonts, colors, buttons, fields and cards.
+ * Nothing here belongs to one plugin. To reuse it, copy this file, the ui-* fonts and the
+ * logo, and put class="dsdw-ui" on the wrapper. Change the look through the values below.
+ * Gold is kept for the main button and for marking what is selected.
+ */
+@font-face { font-family: "DSDW Display"; src: url("../fonts/ui-display-ext.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF; }
+@font-face { font-family: "DSDW Display"; src: url("../fonts/ui-display.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF; }
+@font-face { font-family: "DSDW Text"; src: url("../fonts/ui-text-ext.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF; }
+@font-face { font-family: "DSDW Text"; src: url("../fonts/ui-text.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF; }
+@font-face { font-family: "DSDW Text"; src: url("../fonts/ui-text-bold-ext.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF; }
+@font-face { font-family: "DSDW Text"; src: url("../fonts/ui-text-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF; }
+
+.dsdw-ui {
+	--midnight: #19324b;
+	--gold: #f5a623;
+	--warm: #f8f7f4;
+	--silver: #d5dce2;
+	--line: #758493;
+	--slate: #475b6f;
+	--card-radius: 8px;
+	--control-radius: 4px;
+	--card-shadow: 0 4px 16px rgba(25, 50, 75, .07);
+	--text: "DSDW Text", -apple-system, "Segoe UI", sans-serif;
+	--check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.4 5.4 10.6 12 3.6' fill='none' stroke='%2319324b' stroke-width='2.2'/%3E%3C/svg%3E");
+	color: var(--midnight);
+	font: 400 14px/1.55 var(--text);
+}
+.dsdw-ui *, .dsdw-ui *::before, .dsdw-ui *::after { box-sizing: border-box; }
+.dsdw-ui [hidden] { display: none !important; }
+.dsdw-ui p { font-size: 14px; line-height: 1.55; }
+.dsdw-ui h1, .dsdw-ui h2 { color: inherit; font-family: "DSDW Display", Georgia, serif; font-weight: 700; }
+.dsdw-ui h2 { margin: 0 0 16px; padding: 0; font-size: 22px; line-height: 30px; }
+.dsdw-ui a { color: var(--midnight); text-underline-offset: 3px; }
+.dsdw-ui a:hover { text-decoration-thickness: 2px; }
+.dsdw-ui a:focus-visible, .dsdw-ui button:focus-visible { outline: 2px solid var(--midnight); outline-offset: 3px; box-shadow: none; }
+.dsdw-ui fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.dsdw-ui legend, #dsdw-avatar legend { padding: 0 0 8px; font-size: 14px; line-height: 22px; font-weight: 700; }
+.dsdw-ui label { margin: 0 !important; line-height: inherit; }
+.dsdw-ui .dsdw-note, .dsdw-ui .dsdw-lead, .dsdw-ui .description { max-width: 64ch; color: var(--slate); font-size: 13px; line-height: 20px; }
+.dsdw-ui .dsdw-note { margin: 12px 0 0; }
+.dsdw-ui .dsdw-lead { margin: -10px 0 16px; font-size: 14px; }
+
+.dsdw-ui .dsdw-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 20px; border: 1px solid var(--gold); border-radius: var(--control-radius); background: var(--gold); color: var(--midnight); font: 700 14px/20px var(--text); cursor: pointer; }
+.dsdw-ui .dsdw-button:hover { background: #f7b84f; }
+.dsdw-ui .dsdw-button-quiet { border-color: var(--line); background: #fff; font-weight: 400; }
+.dsdw-ui .dsdw-button-quiet:hover { background: var(--warm); border-color: var(--midnight); }
+.dsdw-ui .dsdw-button:disabled { background: #eef1f3; border-color: var(--silver); color: #5f6f80; cursor: default; }
+
+.dsdw-ui input[type="number"], .dsdw-ui input[type="text"], .dsdw-ui input[type="search"] { min-height: 40px; margin: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--control-radius); background: #fff; color: var(--midnight); font: 400 15px/1 var(--text); box-shadow: none; }
+.dsdw-ui input[type="number"]:focus, .dsdw-ui input[type="text"]:focus, .dsdw-ui input[type="search"]:focus { border-color: var(--midnight); outline: 1px solid var(--midnight); }
+.dsdw-ui input::placeholder { color: #5f6f80; }
+.dsdw-ui input[type="range"] { accent-color: var(--midnight); height: 24px; }
+
+.dsdw-header { display: flex; align-items: center; gap: 20px; padding: 14px 32px; background: var(--midnight); color: var(--warm); }
+.dsdw-header img { display: block; }
+.dsdw-ui.wrap .dsdw-header h1 { margin: 0; padding: 0; padding-inline-start: 20px; border-inline-start: 1px solid rgba(248, 247, 244, .35); font-size: 20px; line-height: 32px; }
+
+/* Cards to pick from. The real control covers its card; the mark in the corner shows its state. */
+.dsdw-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 20px; }
+.dsdw-pick { position: relative; display: block !important; padding: 20px; background: #fff; border: 1px solid var(--silver); border-radius: var(--card-radius); box-shadow: var(--card-shadow); cursor: pointer; }
+.dsdw-pick:hover { border-color: var(--line); }
+.dsdw-pick:has(input[type="radio"]:checked) { border-color: var(--midnight); box-shadow: inset 0 0 0 1px var(--midnight), var(--card-shadow); }
+.dsdw-pick-art { display: flex; height: 40px; margin-bottom: 14px; }
+.dsdw-pick-text { display: block; font-size: 13px; line-height: 20px; }
+.dsdw-pick-text strong { display: block; margin-bottom: 2px; font-size: 15px; line-height: 22px; }
+.dsdw-pick-text > span { color: var(--slate); }
+.dsdw-ui .dsdw-pick input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.dsdw-pick-text::after { content: ""; position: absolute; inset-block-start: 16px; inset-inline-end: 16px; width: 20px; height: 20px; border: 1px solid var(--line); border-radius: var(--control-radius); background: #fff; }
+.dsdw-pick input[type="radio"] ~ .dsdw-pick-text::after { border-radius: 50%; }
+.dsdw-pick input:checked ~ .dsdw-pick-text::after { border-color: var(--gold); background: var(--gold) var(--check) center / 14px no-repeat; }
+.dsdw-pick:has(input:focus-visible) { outline: 2px solid var(--midnight); outline-offset: 3px; }
+
+.dsdw-ui .dsdw-alert { margin: 24px 0 0; padding: 12px 16px; background: #fff; border-radius: var(--control-radius); border-inline-start: 4px solid var(--gold); }
+
+.dsdw-check { display: flex !important; gap: 10px; align-items: flex-start; }
+.dsdw-ui .dsdw-check input { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: 1px solid var(--line); border-radius: var(--control-radius); background: #fff; box-shadow: none; }
+.dsdw-ui .dsdw-check input::before { content: none; }
+.dsdw-ui .dsdw-check input:checked { border-color: var(--gold); background: var(--gold) var(--check) center / 14px no-repeat; }
+.dsdw-ui .dsdw-check input:focus-visible { outline: 2px solid var(--midnight); outline-offset: 3px; }
+@media (max-width: 782px) {
+	.dsdw-header { padding: 12px 16px; gap: 14px; }
+	.dsdw-ui.wrap .dsdw-header h1 { padding-inline-start: 14px; font-size: 18px; }
+}

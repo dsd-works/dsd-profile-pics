@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DSD Profile Pics – Local Avatars & Gravatar Alternative
  * Description:       Local avatars for every user: upload a photo, create a monogram or choose a portrait. Nothing is requested from Gravatar or any other outside service.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            DSD Works
@@ -18,7 +18,7 @@ namespace DSDWorks\ProfilePics;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const FILE    = __FILE__;
 const DIR     = __DIR__;
 

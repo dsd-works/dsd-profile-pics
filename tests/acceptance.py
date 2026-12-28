@@ -188,7 +188,7 @@ allp = {p: A.get(p) for p in ('/wp-admin/users.php', '/wp-admin/edit-comments.ph
 for p, h in allp.items(): check(f'no Gravatar image on {p}', len(h) > 200 and not re.search(r'gravatar\.com\\?/avatar', h), re.findall(r'.{60}gravatar\.com.{40}', h)[:2])
 check('editor assets only on profile screens', 'js/editor.js' in allp['/wp-admin/profile.php'] and 'js/editor.js' not in allp['/wp-admin/users.php'] + allp['/wp-admin/index.php'])
 check('Discussion keeps the stored default selected', re.search(r"value='mystery'\s+checked", allp['/wp-admin/options-discussion.php']) or re.search(r'value="mystery"\s+checked', allp['/wp-admin/options-discussion.php']))
-check('subscriber cannot open settings', 'Default avatar' not in S.get('/wp-admin/options-general.php?page=dsd-profile-pics'))
+check('subscriber cannot open settings', 'What should new users start with' not in S.get('/wp-admin/options-general.php?page=dsd-profile-pics'))
 check('Show Avatars off is respected', ev(f"add_filter('pre_option_show_avatars','__return_zero'); return [get_avatar({S.id}), do_shortcode('[dsdw_avatar user=\"{S.id}\"]')];") == [False, ''])
 check('another provider that answers first is left alone', ev(f"add_filter('pre_get_avatar_data',function($a){{$a['url']='http://x.test/o.png';return $a;}},5); return get_avatar_url({S.id});") == 'http://x.test/o.png')
 q = ev(f"global $wpdb; get_avatar({S.id}); $n=$wpdb->num_queries; for($i=0;$i<200;$i++) get_avatar({S.id},$i+20); return $wpdb->num_queries-$n;")

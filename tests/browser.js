@@ -6,7 +6,7 @@ const check = ( name, ok, info = '' ) => { total++; if ( ! ok ) failed++; consol
 ( async () => {
 	const browser = await chromium.launch( { channel: 'chrome' } );
 	const outside = new Set(), errors = [], dialogs = [];
-	const open = async ( user, viewport = { width: 1280, height: 1000 } ) => {
+	const open = async ( user, viewport = { width: 1320, height: 1000 } ) => {
 		const page = await ( await browser.newContext( { viewport } ) ).newPage();
 		page.on( 'request', ( r ) => { const u = new URL( r.url() ); if ( /^http/.test( u.protocol ) && u.origin !== BASE ) outside.add( r.url() ); } );
 		page.on( 'dialog', ( d ) => { dialogs.push( d.type() ); d.accept(); } );

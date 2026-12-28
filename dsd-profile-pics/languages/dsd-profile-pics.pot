@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T01:01:04+00:00\n"
-"Project-Id-Version: DSD Profile Pics – Local Avatars & Gravatar Alternative 1.1.0\n"
+"POT-Creation-Date: 2026-12-28T01:30:57+00:00\n"
+"Project-Id-Version: DSD Profile Pics – Local Avatars & Gravatar Alternative 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dsd-profile-pics\n"
 "X-Domain: dsd-profile-pics\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -31,122 +31,159 @@ msgstr ""
 
 #: includes/class-admin.php:59
 #: includes/class-admin.php:60
-#: includes/class-admin.php:233
+#: includes/class-admin.php:106
 #: includes/class-privacy.php:34
 #: includes/class-privacy.php:49
 #: includes/class-privacy.php:120
 msgid "DSD Profile Pics"
 msgstr ""
 
-#: includes/class-admin.php:84
-msgid "Overview"
-msgstr ""
-
-#: includes/class-admin.php:85
-msgid "People choose their own avatar on their profile screen. The default avatar on this screen is for everyone who has not chosen one yet."
-msgstr ""
-
-#: includes/class-admin.php:86
-msgid "Guests who comment without an account always get the neutral icon."
+#: includes/class-admin.php:92
+msgid "Their initials"
 msgstr ""
 
 #: includes/class-admin.php:92
-msgid "Shortcode"
+msgid "Letters from each name, in one of eight colors."
 msgstr ""
 
 #: includes/class-admin.php:93
-msgid "Show an avatar in any content with the shortcode below. The user can be an ID, \"current\" for the visitor or \"author\" for the author of the post."
+msgid "A mix of portraits"
 msgstr ""
 
-#: includes/class-admin.php:114
-#: includes/class-admin.php:137
-msgid "Default avatar"
+#: includes/class-admin.php:93
+msgid "Each person is given one. It may not look like them."
+msgstr ""
+
+#: includes/class-admin.php:94
+msgid "One portrait"
+msgstr ""
+
+#: includes/class-admin.php:94
+msgid "The same face for everyone. You pick which."
+msgstr ""
+
+#: includes/class-admin.php:95
+msgid "A plain icon"
+msgstr ""
+
+#: includes/class-admin.php:95
+msgid "A gray figure for everyone."
+msgstr ""
+
+#: includes/class-admin.php:98
+#: includes/class-admin.php:342
+msgid "Upload a photo"
+msgstr ""
+
+#: includes/class-admin.php:98
+msgid "Drag and zoom to crop. Location and camera details are removed."
+msgstr ""
+
+#: includes/class-admin.php:99
+#: includes/class-admin.php:343
+msgid "Create a monogram"
+msgstr ""
+
+#: includes/class-admin.php:99
+msgid "Up to three characters, four lettering styles, any readable colors."
+msgstr ""
+
+#: includes/class-admin.php:100
+#: includes/class-admin.php:344
+msgid "Choose a portrait"
+msgstr ""
+
+#: includes/class-admin.php:100
+msgid "Illustrated faces, searchable by description."
 msgstr ""
 
 #: includes/class-admin.php:115
-#: includes/class-admin.php:172
-msgid "What people can choose"
-msgstr ""
-
-#: includes/class-admin.php:116
-msgid "Photo limits"
-msgstr ""
-
-#: includes/class-admin.php:117
-msgid "When the plugin is deleted"
-msgstr ""
-
-#: includes/class-admin.php:131
-msgid "Monogram of the user’s initials"
-msgstr ""
-
-#: includes/class-admin.php:132
-msgid "One of the portraits, assigned by user ID"
-msgstr ""
-
-#: includes/class-admin.php:133
-msgid "The same portrait for everyone:"
-msgstr ""
-
-#: includes/class-admin.php:134
-msgid "Neutral icon"
-msgstr ""
-
-#: includes/class-admin.php:149
-msgid "Portrait for everyone"
-msgstr ""
-
-#: includes/class-admin.php:159
-msgid "Used until someone chooses their own avatar. An assigned portrait may not look like the person who gets it. Monograms are drawn in the background, so on large sites they can take a few minutes to appear."
-msgstr ""
-
-#: includes/class-admin.php:162
-msgid "This server cannot draw monograms because the PHP GD extension with FreeType is missing. The neutral icon is used instead."
-msgstr ""
-
-#: includes/class-admin.php:184
-msgid "Turning a choice off keeps the avatars people already saved."
-msgstr ""
-
-#: includes/class-admin.php:195
-msgid "Largest file:"
-msgstr ""
-
-#: includes/class-admin.php:201
-msgid "Longest side:"
-msgstr ""
-
-#. translators: %s: file size, such as 2 MB.
-#: includes/class-admin.php:207
-#, php-format
-msgid "This server accepts files up to %s. The editor shrinks larger photos before it sends them."
-msgstr ""
-
-#: includes/class-admin.php:219
-msgid "Also delete all avatars, uploaded avatar photos and settings"
-msgstr ""
-
-#: includes/class-admin.php:220
-msgid "Deactivating the plugin never deletes anything."
-msgstr ""
-
-#: includes/class-admin.php:236
 msgid "Avatars are turned off for this site, so none are shown."
 msgstr ""
 
-#: includes/class-admin.php:237
+#: includes/class-admin.php:116
 msgid "Turn on Show Avatars in Discussion settings"
 msgstr ""
 
-#: includes/class-admin.php:241
-msgid "Every avatar on this site comes from the site itself."
+#: includes/class-admin.php:120
+msgid "This server cannot draw monograms because the PHP GD extension with FreeType is missing. The neutral icon is used instead."
 msgstr ""
 
-#: includes/class-admin.php:242
-msgid "Change your own avatar"
+#: includes/class-admin.php:124
+msgid "What should new users start with?"
 msgstr ""
 
-#: includes/class-admin.php:244
+#: includes/class-admin.php:125
+msgid "They keep this picture until they choose their own."
+msgstr ""
+
+#: includes/class-admin.php:146
+msgid "Which portrait?"
+msgstr ""
+
+#: includes/class-admin.php:156
+msgid "Guests who comment without an account always get the plain icon. On large sites, drawing everyone’s initials can take a few minutes."
+msgstr ""
+
+#: includes/class-admin.php:160
+msgid "What can they switch to?"
+msgstr ""
+
+#: includes/class-admin.php:173
+msgid "Turning a choice off keeps the pictures people already saved."
+msgstr ""
+
+#: includes/class-admin.php:178
+msgid "Photo limits"
+msgstr ""
+
+#: includes/class-admin.php:180
+msgid "Largest file"
+msgstr ""
+
+#: includes/class-admin.php:184
+msgid "Longest side"
+msgstr ""
+
+#. translators: %s: file size, such as 2 MB.
+#: includes/class-admin.php:190
+#, php-format
+msgid "This server accepts files up to %s. Larger photos are made smaller before they are sent."
+msgstr ""
+
+#: includes/class-admin.php:195
+msgid "Show a picture anywhere"
+msgstr ""
+
+#: includes/class-admin.php:196
+msgid "Paste this shortcode into any page or post:"
+msgstr ""
+
+#: includes/class-admin.php:198
+msgid "The user can be an ID, \"current\" for the visitor or \"author\" for the author of the post."
+msgstr ""
+
+#: includes/class-admin.php:201
+msgid "If you delete the plugin"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid "Also delete all avatars, uploaded avatar photos and settings"
+msgstr ""
+
+#: includes/class-admin.php:206
+msgid "Deactivating the plugin never deletes anything."
+msgstr ""
+
+#: includes/class-admin.php:211
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-admin.php:212
+msgid "Change your own picture"
+msgstr ""
+
+#: includes/class-admin.php:214
 msgid "Choose a user to edit"
 msgstr ""
 
@@ -168,143 +205,135 @@ msgstr ""
 msgid "Set under Settings > DSD Profile Pics"
 msgstr ""
 
-#: includes/class-admin.php:334
-msgid "Upload a photo"
-msgstr ""
-
-#: includes/class-admin.php:335
-msgid "Create a monogram"
-msgstr ""
-
-#: includes/class-admin.php:336
-msgid "Choose a portrait"
-msgstr ""
-
-#: includes/class-admin.php:365
+#: includes/class-admin.php:373
 msgid "Modern"
 msgstr ""
 
-#: includes/class-admin.php:366
+#: includes/class-admin.php:374
 msgid "Classic"
 msgstr ""
 
-#: includes/class-admin.php:367
+#: includes/class-admin.php:375
 msgid "Rounded"
 msgstr ""
 
-#: includes/class-admin.php:368
+#: includes/class-admin.php:376
 msgid "Typewriter"
 msgstr ""
 
-#: includes/class-admin.php:399
-#: includes/class-privacy.php:70
-#: includes/class-privacy.php:81
-msgid "Avatar"
-msgstr ""
-
-#: includes/class-admin.php:400
+#: includes/class-admin.php:407
 msgid "Turn on JavaScript to change the avatar."
 msgstr ""
 
-#: includes/class-admin.php:404
+#: includes/class-admin.php:410
 msgid "Avatar preview"
 msgstr ""
 
-#: includes/class-admin.php:407
+#: includes/class-admin.php:416
 msgid "Saved:"
 msgstr ""
 
-#: includes/class-admin.php:409
+#: includes/class-admin.php:420
 msgid "Save avatar"
 msgstr ""
 
-#: includes/class-admin.php:410
+#: includes/class-admin.php:421
 msgid "Reset to default"
 msgstr ""
 
-#: includes/class-admin.php:413
+#: includes/class-admin.php:424
 msgid "Avatars are public. Anyone who can see your comments or posts can see yours."
 msgstr ""
 
-#: includes/class-admin.php:418
-msgid "This site does not let people choose their own avatar."
+#: includes/class-admin.php:432
+msgid "Pick your profile pic"
 msgstr ""
 
-#: includes/class-admin.php:422
-msgid "Kind of avatar"
-msgstr ""
-
-#: includes/class-admin.php:433
-msgid "Photo file"
-msgstr ""
-
-#: includes/class-admin.php:436
-msgid "JPEG, PNG or WebP. Location and camera details are removed."
+#. translators: %s: user's name.
+#: includes/class-admin.php:435
+#, php-format
+msgid "Pick a profile pic for %s"
 msgstr ""
 
 #: includes/class-admin.php:440
-msgid "Drag the photo or use the sliders."
-msgstr ""
-
-#: includes/class-admin.php:441
-msgid "Zoom"
-msgstr ""
-
-#: includes/class-admin.php:442
-msgid "Left to right"
-msgstr ""
-
-#: includes/class-admin.php:443
-msgid "Top to bottom"
+msgid "This site does not let people choose their own avatar."
 msgstr ""
 
 #: includes/class-admin.php:444
-msgid "Remove photo"
+msgid "Kind of avatar"
 msgstr ""
 
-#: includes/class-admin.php:451
-msgid "Initials"
-msgstr ""
-
-#: includes/class-admin.php:453
-msgid "One to three characters"
+#: includes/class-admin.php:455
+msgid "Drop a photo here, or click to choose one"
 msgstr ""
 
 #: includes/class-admin.php:456
+msgid "JPEG, PNG or WebP. Location and camera details are removed."
+msgstr ""
+
+#: includes/class-admin.php:462
+msgid "Drag the photo or use the sliders."
+msgstr ""
+
+#: includes/class-admin.php:463
+msgid "Zoom"
+msgstr ""
+
+#: includes/class-admin.php:464
+msgid "Left to right"
+msgstr ""
+
+#: includes/class-admin.php:465
+msgid "Top to bottom"
+msgstr ""
+
+#: includes/class-admin.php:466
+msgid "Remove photo"
+msgstr ""
+
+#: includes/class-admin.php:473
+msgid "Initials"
+msgstr ""
+
+#: includes/class-admin.php:475
+msgid "One to three characters"
+msgstr ""
+
+#: includes/class-admin.php:478
 msgid "Lettering"
 msgstr ""
 
-#: includes/class-admin.php:461
+#: includes/class-admin.php:483
 msgid "Color pairs"
 msgstr ""
 
 #. translators: %d: number of a color pair.
-#: includes/class-admin.php:466
+#: includes/class-admin.php:488
 #, php-format
 msgid "Color pair %d"
 msgstr ""
 
-#: includes/class-admin.php:471
+#: includes/class-admin.php:493
 msgid "Background"
 msgstr ""
 
-#: includes/class-admin.php:473
+#: includes/class-admin.php:495
 msgid "Letters"
 msgstr ""
 
-#: includes/class-admin.php:481
+#: includes/class-admin.php:503
 msgid "Search portraits"
 msgstr ""
 
-#: includes/class-admin.php:482
+#: includes/class-admin.php:504
 msgid "glasses, curly, beard"
 msgstr ""
 
-#: includes/class-admin.php:485
+#: includes/class-admin.php:507
 msgid "Portrait"
 msgstr ""
 
-#: includes/class-admin.php:493
+#: includes/class-admin.php:515
 msgid "No portrait matches. Try another word."
 msgstr ""
 
@@ -426,6 +455,11 @@ msgstr ""
 
 #: includes/class-portraits.php:43
 msgid "Wavy dark brown hair, cream collared shirt"
+msgstr ""
+
+#: includes/class-privacy.php:70
+#: includes/class-privacy.php:81
+msgid "Avatar"
 msgstr ""
 
 #: includes/class-privacy.php:74

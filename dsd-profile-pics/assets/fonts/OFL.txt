@@ -6,7 +6,13 @@ monogram-serif.ttf    Noto Serif
 monogram-rounded.ttf  Comfortaa
 monogram-mono.ttf     JetBrains Mono
 
+The plugin's own screens use these unmodified web fonts, under the same license:
+
+ui-display*.woff2     Fraunces Bold
+ui-text*.woff2        Inter Regular and Bold
+
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 Copyright 2011 The Comfortaa Project Authors (https://github.com/alexeiva/comfortaa), with Reserved Font Name "Comfortaa".
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)

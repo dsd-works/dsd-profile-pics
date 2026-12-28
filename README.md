@@ -25,4 +25,4 @@ If you have DSD Works Avatar Manager 1.0.0, install and activate DSD Profile Pic
 
 ## License
 
-GPL-2.0-or-later. See [LICENSE](LICENSE). The bundled monogram fonts are under the SIL Open Font License 1.1, and [ARTWORK.txt](dsd-profile-pics/ARTWORK.txt) says where the artwork comes from.
+GPL-2.0-or-later. See [LICENSE](LICENSE). The bundled fonts are under the SIL Open Font License 1.1, and [ARTWORK.txt](dsd-profile-pics/ARTWORK.txt) says where the artwork comes from.

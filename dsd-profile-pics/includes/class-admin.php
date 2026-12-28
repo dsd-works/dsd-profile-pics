@@ -55,48 +55,17 @@ final class Admin {
 	 * Adds the settings screen.
 	 */
 	public static function menu(): void {
-		$hook = add_options_page(
+		add_options_page(
 			__( 'DSD Profile Pics', 'dsd-profile-pics' ),
 			__( 'DSD Profile Pics', 'dsd-profile-pics' ),
 			'manage_options',
 			self::PAGE,
 			array( self::class, 'settings_page' )
 		);
-
-		if ( $hook ) {
-			add_action( 'load-' . $hook, array( self::class, 'help' ) );
-		}
 	}
 
 	/**
-	 * Adds contextual help.
-	 */
-	public static function help(): void {
-		$screen = get_current_screen();
-
-		if ( ! $screen ) {
-			return;
-		}
-
-		$screen->add_help_tab(
-			array(
-				'id'      => 'dsdw-avatar-overview',
-				'title'   => __( 'Overview', 'dsd-profile-pics' ),
-				'content' => '<p>' . esc_html__( 'People choose their own avatar on their profile screen. The default avatar on this screen is for everyone who has not chosen one yet.', 'dsd-profile-pics' ) . '</p>'
-					. '<p>' . esc_html__( 'Guests who comment without an account always get the neutral icon.', 'dsd-profile-pics' ) . '</p>',
-			)
-		);
-		$screen->add_help_tab(
-			array(
-				'id'      => 'dsdw-avatar-shortcode',
-				'title'   => __( 'Shortcode', 'dsd-profile-pics' ),
-				'content' => '<p>' . esc_html__( 'Show an avatar in any content with the shortcode below. The user can be an ID, "current" for the visitor or "author" for the author of the post.', 'dsd-profile-pics' ) . '</p><p><code>[dsdw_avatar user="current" size="96"]</code></p>',
-			)
-		);
-	}
-
-	/**
-	 * Registers the option and its fields.
+	 * Registers the option.
 	 */
 	public static function register_settings(): void {
 		register_setting(
@@ -107,118 +76,6 @@ final class Admin {
 				'sanitize_callback' => array( Settings::class, 'sanitize' ),
 			)
 		);
-
-		add_settings_section( 'dsdw_avatar_main', '', '__return_empty_string', self::PAGE );
-
-		$fields = array(
-			'default' => __( 'Default avatar', 'dsd-profile-pics' ),
-			'choices' => __( 'What people can choose', 'dsd-profile-pics' ),
-			'limits'  => __( 'Photo limits', 'dsd-profile-pics' ),
-			'cleanup' => __( 'When the plugin is deleted', 'dsd-profile-pics' ),
-		);
-
-		foreach ( $fields as $id => $label ) {
-			add_settings_field( 'dsdw_avatar_' . $id, $label, array( self::class, 'field_' . $id ), self::PAGE, 'dsdw_avatar_main' );
-		}
-	}
-
-	/**
-	 * Prints the default avatar field.
-	 */
-	public static function field_default(): void {
-		$settings = Settings::all();
-		$options  = array(
-			'monogram' => __( 'Monogram of the user’s initials', 'dsd-profile-pics' ),
-			'assigned' => __( 'One of the portraits, assigned by user ID', 'dsd-profile-pics' ),
-			'portrait' => __( 'The same portrait for everyone:', 'dsd-profile-pics' ),
-			'neutral'  => __( 'Neutral icon', 'dsd-profile-pics' ),
-		);
-
-		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Default avatar', 'dsd-profile-pics' ) . '</legend>';
-
-		foreach ( $options as $value => $label ) {
-			printf(
-				'<p><label><input type="radio" name="%1$s[default]" value="%2$s" %3$s> %4$s</label>',
-				esc_attr( Settings::OPTION ),
-				esc_attr( $value ),
-				checked( $settings['default'], $value, false ),
-				esc_html( $label )
-			);
-
-			if ( 'portrait' === $value ) {
-				printf( ' <select name="%s[default_portrait]" aria-label="%s">', esc_attr( Settings::OPTION ), esc_attr__( 'Portrait for everyone', 'dsd-profile-pics' ) );
-				foreach ( Portraits::all() as $id => $name ) {
-					printf( '<option value="%s" %s>%s</option>', esc_attr( $id ), selected( $settings['default_portrait'], $id, false ), esc_html( $name ) );
-				}
-				echo '</select>';
-			}
-
-			echo '</p>';
-		}
-
-		echo '</fieldset><p class="description">' . esc_html__( 'Used until someone chooses their own avatar. An assigned portrait may not look like the person who gets it. Monograms are drawn in the background, so on large sites they can take a few minutes to appear.', 'dsd-profile-pics' ) . '</p>';
-
-		if ( ! Monogram::available() ) {
-			echo '<p class="description"><strong>' . esc_html__( 'This server cannot draw monograms because the PHP GD extension with FreeType is missing. The neutral icon is used instead.', 'dsd-profile-pics' ) . '</strong></p>';
-		}
-	}
-
-	/**
-	 * Prints the choices field.
-	 */
-	public static function field_choices(): void {
-		$labels = self::choice_labels();
-
-		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'What people can choose', 'dsd-profile-pics' ) . '</legend>';
-
-		foreach ( Settings::CHOICES as $type ) {
-			printf(
-				'<p><label><input type="checkbox" name="%1$s[choices][]" value="%2$s" %3$s> %4$s</label></p>',
-				esc_attr( Settings::OPTION ),
-				esc_attr( $type ),
-				checked( Settings::allows( $type ), true, false ),
-				esc_html( $labels[ $type ] )
-			);
-		}
-
-		echo '</fieldset><p class="description">' . esc_html__( 'Turning a choice off keeps the avatars people already saved.', 'dsd-profile-pics' ) . '</p>';
-	}
-
-	/**
-	 * Prints the photo limit fields.
-	 */
-	public static function field_limits(): void {
-		$settings = Settings::all();
-
-		printf(
-			'<p><label for="dsdw-max-mb">%1$s</label> <input type="number" class="small-text" id="dsdw-max-mb" name="%2$s[max_mb]" min="1" max="50" value="%3$d"> MB</p>',
-			esc_html__( 'Largest file:', 'dsd-profile-pics' ),
-			esc_attr( Settings::OPTION ),
-			(int) $settings['max_mb']
-		);
-		printf(
-			'<p><label for="dsdw-max-px">%1$s</label> <input type="number" class="small-text" id="dsdw-max-px" name="%2$s[max_px]" min="512" max="10000" value="%3$d"> px</p>',
-			esc_html__( 'Longest side:', 'dsd-profile-pics' ),
-			esc_attr( Settings::OPTION ),
-			(int) $settings['max_px']
-		);
-		echo '<p class="description">';
-		/* translators: %s: file size, such as 2 MB. */
-		printf( esc_html__( 'This server accepts files up to %s. The editor shrinks larger photos before it sends them.', 'dsd-profile-pics' ), esc_html( (string) size_format( wp_max_upload_size() ) ) );
-		echo '</p>';
-	}
-
-	/**
-	 * Prints the cleanup field.
-	 */
-	public static function field_cleanup(): void {
-		printf(
-			'<label><input type="checkbox" name="%1$s[cleanup]" value="1" %2$s> %3$s</label><p class="description">%4$s</p>',
-			esc_attr( Settings::OPTION ),
-			checked( Settings::all()['cleanup'], true, false ),
-			esc_html__( 'Also delete all avatars, uploaded avatar photos and settings', 'dsd-profile-pics' ),
-			esc_html__( 'Deactivating the plugin never deletes anything.', 'dsd-profile-pics' )
-		);
 	}
 
 	/**
@@ -228,31 +85,174 @@ final class Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+
+		$settings = Settings::all();
+		$name     = Settings::OPTION;
+		$starts   = array(
+			'monogram' => array( __( 'Their initials', 'dsd-profile-pics' ), __( 'Letters from each name, in one of eight colors.', 'dsd-profile-pics' ) ),
+			'assigned' => array( __( 'A mix of portraits', 'dsd-profile-pics' ), __( 'Each person is given one. It may not look like them.', 'dsd-profile-pics' ) ),
+			'portrait' => array( __( 'One portrait', 'dsd-profile-pics' ), __( 'The same face for everyone. You pick which.', 'dsd-profile-pics' ) ),
+			'neutral'  => array( __( 'A plain icon', 'dsd-profile-pics' ), __( 'A gray figure for everyone.', 'dsd-profile-pics' ) ),
+		);
+		$choices  = array(
+			'photo'    => array( __( 'Upload a photo', 'dsd-profile-pics' ), __( 'Drag and zoom to crop. Location and camera details are removed.', 'dsd-profile-pics' ) ),
+			'monogram' => array( __( 'Create a monogram', 'dsd-profile-pics' ), __( 'Up to three characters, four lettering styles, any readable colors.', 'dsd-profile-pics' ) ),
+			'portrait' => array( __( 'Choose a portrait', 'dsd-profile-pics' ), __( 'Illustrated faces, searchable by description.', 'dsd-profile-pics' ) ),
+		);
 		?>
-		<div class="wrap">
-			<h1><?php esc_html_e( 'DSD Profile Pics', 'dsd-profile-pics' ); ?></h1>
-			<?php if ( ! get_option( 'show_avatars' ) ) : ?>
-				<div class="notice notice-warning inline"><p>
-					<?php esc_html_e( 'Avatars are turned off for this site, so none are shown.', 'dsd-profile-pics' ); ?>
-					<a href="<?php echo esc_url( admin_url( 'options-discussion.php#show_avatars' ) ); ?>"><?php esc_html_e( 'Turn on Show Avatars in Discussion settings', 'dsd-profile-pics' ); ?></a>
-				</p></div>
-			<?php endif; ?>
-			<p>
-				<?php esc_html_e( 'Every avatar on this site comes from the site itself.', 'dsd-profile-pics' ); ?>
-				<a href="<?php echo esc_url( get_edit_profile_url() . '#dsdw-avatar' ); ?>"><?php esc_html_e( 'Change your own avatar', 'dsd-profile-pics' ); ?></a>
-				<?php if ( current_user_can( 'edit_users' ) ) : ?>
-					| <a href="<?php echo esc_url( admin_url( 'users.php' ) ); ?>"><?php esc_html_e( 'Choose a user to edit', 'dsd-profile-pics' ); ?></a>
+		<div class="wrap dsdw-ui dsdw-settings">
+			<div class="dsdw-header">
+				<img src="<?php echo esc_url( plugins_url( 'assets/images/dsd-works.png', FILE ) ); ?>" width="105" height="40" alt="DSD Works">
+				<h1><?php esc_html_e( 'DSD Profile Pics', 'dsd-profile-pics' ); ?></h1>
+			</div>
+			<hr class="wp-header-end">
+
+			<form method="post" action="options.php" class="dsdw-body">
+				<?php settings_fields( self::GROUP ); ?>
+
+				<?php if ( ! get_option( 'show_avatars' ) ) : ?>
+					<p class="dsdw-alert">
+						<?php esc_html_e( 'Avatars are turned off for this site, so none are shown.', 'dsd-profile-pics' ); ?>
+						<a href="<?php echo esc_url( admin_url( 'options-discussion.php#show_avatars' ) ); ?>"><?php esc_html_e( 'Turn on Show Avatars in Discussion settings', 'dsd-profile-pics' ); ?></a>
+					</p>
 				<?php endif; ?>
-			</p>
-			<form method="post" action="options.php">
-				<?php
-				settings_fields( self::GROUP );
-				do_settings_sections( self::PAGE );
-				submit_button();
-				?>
+				<?php if ( ! Monogram::available() ) : ?>
+					<p class="dsdw-alert"><?php esc_html_e( 'This server cannot draw monograms because the PHP GD extension with FreeType is missing. The neutral icon is used instead.', 'dsd-profile-pics' ); ?></p>
+				<?php endif; ?>
+
+				<section>
+					<h2 id="dsdw-start"><?php esc_html_e( 'What should new users start with?', 'dsd-profile-pics' ); ?></h2>
+					<p class="dsdw-lead"><?php esc_html_e( 'They keep this picture until they choose their own.', 'dsd-profile-pics' ); ?></p>
+					<div class="dsdw-picks" role="radiogroup" aria-labelledby="dsdw-start">
+						<?php foreach ( $starts as $value => $text ) : ?>
+							<label class="dsdw-pick">
+								<input type="radio" name="<?php echo esc_attr( $name ); ?>[default]" value="<?php echo esc_attr( $value ); ?>" aria-labelledby="dsdw-start-<?php echo esc_attr( $value ); ?>" aria-describedby="dsdw-start-<?php echo esc_attr( $value ); ?>-help" <?php checked( $settings['default'], $value ); ?>>
+								<span class="dsdw-pick-art" aria-hidden="true">
+									<?php
+									foreach ( in_array( $value, array( 'monogram', 'assigned' ), true ) ? array( 0, 1, 2, 3 ) : array( 0 ) as $i ) {
+										self::sample( $value, $i );
+									}
+									?>
+								</span>
+								<span class="dsdw-pick-text">
+									<strong id="dsdw-start-<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $text[0] ); ?></strong>
+									<span id="dsdw-start-<?php echo esc_attr( $value ); ?>-help"><?php echo esc_html( $text[1] ); ?></span>
+								</span>
+							</label>
+						<?php endforeach; ?>
+					</div>
+
+					<fieldset class="dsdw-everyone">
+						<legend><?php esc_html_e( 'Which portrait?', 'dsd-profile-pics' ); ?></legend>
+						<div class="dsdw-faces">
+							<?php foreach ( Portraits::all() as $id => $label ) : ?>
+								<label class="dsdw-portrait" title="<?php echo esc_attr( $label ); ?>">
+									<input type="radio" name="<?php echo esc_attr( $name ); ?>[default_portrait]" value="<?php echo esc_attr( $id ); ?>" <?php checked( $settings['default_portrait'], $id ); ?>>
+									<img src="<?php echo esc_url( Portraits::url( $id, 192 ) ); ?>" width="96" height="96" alt="<?php echo esc_attr( $label ); ?>">
+								</label>
+							<?php endforeach; ?>
+						</div>
+					</fieldset>
+					<p class="dsdw-note"><?php esc_html_e( 'Guests who comment without an account always get the plain icon. On large sites, drawing everyone’s initials can take a few minutes.', 'dsd-profile-pics' ); ?></p>
+				</section>
+
+				<section>
+					<h2 id="dsdw-switch"><?php esc_html_e( 'What can they switch to?', 'dsd-profile-pics' ); ?></h2>
+					<div class="dsdw-picks" role="group" aria-labelledby="dsdw-switch">
+						<?php foreach ( $choices as $value => $text ) : ?>
+							<label class="dsdw-pick">
+								<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[choices][]" value="<?php echo esc_attr( $value ); ?>" aria-labelledby="dsdw-switch-<?php echo esc_attr( $value ); ?>" aria-describedby="dsdw-switch-<?php echo esc_attr( $value ); ?>-help" <?php checked( Settings::allows( $value ) ); ?>>
+								<span class="dsdw-pick-art" aria-hidden="true"><?php self::sample( 'portrait' === $value ? 'assigned' : $value, 1 ); ?></span>
+								<span class="dsdw-pick-text">
+									<strong id="dsdw-switch-<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $text[0] ); ?></strong>
+									<span id="dsdw-switch-<?php echo esc_attr( $value ); ?>-help"><?php echo esc_html( $text[1] ); ?></span>
+								</span>
+							</label>
+						<?php endforeach; ?>
+					</div>
+					<p class="dsdw-note"><?php esc_html_e( 'Turning a choice off keeps the pictures people already saved.', 'dsd-profile-pics' ); ?></p>
+				</section>
+
+				<div class="dsdw-columns">
+					<section>
+						<h2><?php esc_html_e( 'Photo limits', 'dsd-profile-pics' ); ?></h2>
+						<p class="dsdw-limit">
+							<label for="dsdw-max-mb"><?php esc_html_e( 'Largest file', 'dsd-profile-pics' ); ?></label>
+							<input type="number" id="dsdw-max-mb" name="<?php echo esc_attr( $name ); ?>[max_mb]" min="1" max="50" value="<?php echo (int) $settings['max_mb']; ?>"> MB
+						</p>
+						<p class="dsdw-limit">
+							<label for="dsdw-max-px"><?php esc_html_e( 'Longest side', 'dsd-profile-pics' ); ?></label>
+							<input type="number" id="dsdw-max-px" name="<?php echo esc_attr( $name ); ?>[max_px]" min="512" max="10000" value="<?php echo (int) $settings['max_px']; ?>"> px
+						</p>
+						<p class="dsdw-note">
+							<?php
+							/* translators: %s: file size, such as 2 MB. */
+							printf( esc_html__( 'This server accepts files up to %s. Larger photos are made smaller before they are sent.', 'dsd-profile-pics' ), esc_html( (string) size_format( wp_max_upload_size() ) ) );
+							?>
+						</p>
+					</section>
+					<section>
+						<h2><?php esc_html_e( 'Show a picture anywhere', 'dsd-profile-pics' ); ?></h2>
+						<p><?php esc_html_e( 'Paste this shortcode into any page or post:', 'dsd-profile-pics' ); ?></p>
+						<p><code>[dsdw_avatar user="current" size="96"]</code></p>
+						<p class="dsdw-note"><?php esc_html_e( 'The user can be an ID, "current" for the visitor or "author" for the author of the post.', 'dsd-profile-pics' ); ?></p>
+					</section>
+					<section>
+						<h2><?php esc_html_e( 'If you delete the plugin', 'dsd-profile-pics' ); ?></h2>
+						<label class="dsdw-check">
+							<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[cleanup]" value="1" <?php checked( $settings['cleanup'] ); ?>>
+							<span><?php esc_html_e( 'Also delete all avatars, uploaded avatar photos and settings', 'dsd-profile-pics' ); ?></span>
+						</label>
+						<p class="dsdw-note"><?php esc_html_e( 'Deactivating the plugin never deletes anything.', 'dsd-profile-pics' ); ?></p>
+					</section>
+				</div>
+
+				<div class="dsdw-bar">
+					<button type="submit" name="submit" id="submit" class="dsdw-button"><?php esc_html_e( 'Save changes', 'dsd-profile-pics' ); ?></button>
+					<a href="<?php echo esc_url( get_edit_profile_url() . '#dsdw-avatar' ); ?>"><?php esc_html_e( 'Change your own picture', 'dsd-profile-pics' ); ?></a>
+					<?php if ( current_user_can( 'edit_users' ) ) : ?>
+						<a href="<?php echo esc_url( admin_url( 'users.php' ) ); ?>"><?php esc_html_e( 'Choose a user to edit', 'dsd-profile-pics' ); ?></a>
+					<?php endif; ?>
+				</div>
 			</form>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Prints one decorative example of a default picture.
+	 *
+	 * @param string $look  monogram, assigned, portrait, neutral or photo.
+	 * @param int    $index Which example.
+	 */
+	private static function sample( string $look, int $index ): void {
+		$initials = array( 'JS', 'AK', 'SR', 'ML' );
+
+		if ( 'monogram' === $look && Monogram::available() ) {
+			$colors = Monogram::look( $index + 6 );
+			printf(
+				'<span class="dsdw-sample" style="background:%1$s;color:%2$s"><svg viewBox="0 0 100 100"><text x="50" y="50" dy=".36em" text-anchor="middle" fill="currentColor">%3$s</text></svg></span>',
+				esc_attr( $colors['background'] ),
+				esc_attr( $colors['color'] ),
+				esc_html( $initials[ $index ] )
+			);
+			return;
+		}
+
+		if ( 'photo' === $look ) {
+			echo '<span class="dsdw-sample dsdw-sample-photo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15h5l2-3h6l2 3h5v13H10z"/><circle cx="20" cy="21" r="4"/></svg></span>';
+			return;
+		}
+
+		$url = Portraits::neutral_url( 192 );
+
+		if ( 'assigned' === $look ) {
+			$url = Portraits::url( Portraits::assigned( $index ), 192 );
+		} elseif ( 'portrait' === $look ) {
+			$url = Portraits::url( Settings::all()['default_portrait'], 192 );
+		}
+
+		printf( '<img class="dsdw-sample %1$s" src="%2$s" width="192" height="192" alt="">', 'portrait' === $look ? 'is-everyone' : '', esc_url( $url ) );
 	}
 
 	/**
@@ -310,16 +310,24 @@ final class Admin {
 	}
 
 	/**
-	 * Loads the editor on profile screens only.
+	 * Loads the editor on profile screens and the picker on the settings screen.
 	 *
 	 * @param string $hook Current screen's hook.
 	 */
 	public static function assets( $hook ): void {
+		wp_register_style( 'dsdw-avatar-brand', plugins_url( 'assets/css/brand.css', FILE ), array(), VERSION );
+
+		if ( 'settings_page_' . self::PAGE === $hook ) {
+			wp_enqueue_style( 'dsdw-avatar-editor', plugins_url( 'assets/css/editor.css', FILE ), array( 'dsdw-avatar-brand' ), VERSION );
+			wp_enqueue_script( 'dsdw-avatar-settings', plugins_url( 'assets/js/settings.js', FILE ), array(), VERSION, true );
+			return;
+		}
+
 		if ( ! in_array( $hook, array( 'profile.php', 'user-edit.php' ), true ) ) {
 			return;
 		}
 
-		wp_enqueue_style( 'dsdw-avatar-editor', plugins_url( 'assets/css/editor.css', FILE ), array(), VERSION );
+		wp_enqueue_style( 'dsdw-avatar-editor', plugins_url( 'assets/css/editor.css', FILE ), array( 'dsdw-avatar-brand' ), VERSION );
 		wp_enqueue_script( 'dsdw-avatar-editor', plugins_url( 'assets/js/editor.js', FILE ), array( 'wp-api-fetch', 'wp-i18n', 'wp-a11y' ), VERSION, true );
 		wp_set_script_translations( 'dsdw-avatar-editor', 'dsd-profile-pics' );
 	}
@@ -395,25 +403,39 @@ final class Admin {
 			'fonts'    => $fonts,
 		);
 		?>
-		<div id="dsdw-avatar" class="dsdw-avatar" data-config="<?php echo esc_attr( (string) wp_json_encode( $config ) ); ?>">
-			<h2><?php esc_html_e( 'Avatar', 'dsd-profile-pics' ); ?></h2>
+		<div id="dsdw-avatar" class="dsdw-ui dsdw-avatar" data-config="<?php echo esc_attr( (string) wp_json_encode( $config ) ); ?>">
 			<noscript><p><?php esc_html_e( 'Turn on JavaScript to change the avatar.', 'dsd-profile-pics' ); ?></p></noscript>
 			<div class="dsdw-layout">
 				<div class="dsdw-preview">
-					<div class="dsdw-preview-images">
-						<img class="dsdw-preview-large" src="<?php echo esc_url( Resolver::user_url( $user->ID, 512 ) ); ?>" width="192" height="192" alt="<?php esc_attr_e( 'Avatar preview', 'dsd-profile-pics' ); ?>">
-						<img class="dsdw-preview-small" src="<?php echo esc_url( Resolver::user_url( $user->ID, 192 ) ); ?>" width="48" height="48" alt="">
+					<img class="dsdw-preview-large" src="<?php echo esc_url( Resolver::user_url( $user->ID, 512 ) ); ?>" width="320" height="320" alt="<?php esc_attr_e( 'Avatar preview', 'dsd-profile-pics' ); ?>">
+					<div class="dsdw-preview-text">
+						<div class="dsdw-context">
+							<img class="dsdw-preview-small" src="<?php echo esc_url( Resolver::user_url( $user->ID, 192 ) ); ?>" width="48" height="48" alt="">
+							<div>
+								<strong><?php echo esc_html( $user->display_name ); ?></strong>
+								<p class="dsdw-current"><?php esc_html_e( 'Saved:', 'dsd-profile-pics' ); ?> <strong><?php echo esc_html( describe_choice( $choice ) ); ?></strong></p>
+							</div>
+						</div>
+						<p class="dsdw-actions">
+							<button type="button" class="dsdw-button dsdw-save" disabled><?php esc_html_e( 'Save avatar', 'dsd-profile-pics' ); ?></button>
+							<button type="button" class="dsdw-button dsdw-button-quiet dsdw-reset" <?php disabled( null === $choice ); ?>><?php esc_html_e( 'Reset to default', 'dsd-profile-pics' ); ?></button>
+						</p>
+						<p class="dsdw-status" role="status"></p>
+						<p class="dsdw-public"><?php esc_html_e( 'Avatars are public. Anyone who can see your comments or posts can see yours.', 'dsd-profile-pics' ); ?></p>
 					</div>
-					<p class="dsdw-current"><?php esc_html_e( 'Saved:', 'dsd-profile-pics' ); ?> <strong><?php echo esc_html( describe_choice( $choice ) ); ?></strong></p>
-					<p class="dsdw-actions">
-						<button type="button" class="button button-primary dsdw-save" disabled><?php esc_html_e( 'Save avatar', 'dsd-profile-pics' ); ?></button>
-						<button type="button" class="button dsdw-reset" <?php disabled( null === $choice ); ?>><?php esc_html_e( 'Reset to default', 'dsd-profile-pics' ); ?></button>
-					</p>
-					<p class="dsdw-status" role="status"></p>
-					<p class="description"><?php esc_html_e( 'Avatars are public. Anyone who can see your comments or posts can see yours.', 'dsd-profile-pics' ); ?></p>
 				</div>
 
 				<div class="dsdw-editor">
+					<h2>
+						<?php
+						if ( get_current_user_id() === $user->ID ) {
+							esc_html_e( 'Pick your profile pic', 'dsd-profile-pics' );
+						} else {
+							/* translators: %s: user's name. */
+							echo esc_html( sprintf( __( 'Pick a profile pic for %s', 'dsd-profile-pics' ), $user->display_name ) );
+						}
+						?>
+					</h2>
 					<?php if ( ! $allowed ) : ?>
 						<p><?php esc_html_e( 'This site does not let people choose their own avatar.', 'dsd-profile-pics' ); ?></p>
 					<?php endif; ?>
@@ -429,11 +451,11 @@ final class Admin {
 					</fieldset>
 
 					<div class="dsdw-panel" data-panel="photo" hidden>
-						<p>
-							<label for="dsdw-photo"><?php esc_html_e( 'Photo file', 'dsd-profile-pics' ); ?></label><br>
+						<div class="dsdw-drop">
+							<label for="dsdw-photo"><?php esc_html_e( 'Drop a photo here, or click to choose one', 'dsd-profile-pics' ); ?></label>
+							<span id="dsdw-photo-help"><?php esc_html_e( 'JPEG, PNG or WebP. Location and camera details are removed.', 'dsd-profile-pics' ); ?></span>
 							<input type="file" id="dsdw-photo" accept="<?php echo esc_attr( implode( ',', $mimes ) ); ?>" aria-describedby="dsdw-photo-help">
-						</p>
-						<p class="description" id="dsdw-photo-help"><?php esc_html_e( 'JPEG, PNG or WebP. Location and camera details are removed.', 'dsd-profile-pics' ); ?></p>
+						</div>
 						<div class="dsdw-crop" hidden>
 							<canvas class="dsdw-crop-area" width="560" height="560" aria-hidden="true"></canvas>
 							<div class="dsdw-crop-controls">
@@ -441,7 +463,7 @@ final class Admin {
 								<p><label for="dsdw-zoom"><?php esc_html_e( 'Zoom', 'dsd-profile-pics' ); ?></label><input type="range" id="dsdw-zoom" min="100" max="400" value="100"></p>
 								<p><label for="dsdw-pan-x"><?php esc_html_e( 'Left to right', 'dsd-profile-pics' ); ?></label><input type="range" id="dsdw-pan-x" min="0" max="100" value="50"></p>
 								<p><label for="dsdw-pan-y"><?php esc_html_e( 'Top to bottom', 'dsd-profile-pics' ); ?></label><input type="range" id="dsdw-pan-y" min="0" max="100" value="50"></p>
-								<p><button type="button" class="button dsdw-remove-photo"><?php esc_html_e( 'Remove photo', 'dsd-profile-pics' ); ?></button></p>
+								<p><button type="button" class="dsdw-button dsdw-button-quiet dsdw-remove-photo"><?php esc_html_e( 'Remove photo', 'dsd-profile-pics' ); ?></button></p>
 							</div>
 						</div>
 					</div>
@@ -452,10 +474,10 @@ final class Admin {
 							<input type="text" id="dsdw-initials" class="small-text" autocomplete="off" maxlength="60" value="<?php echo esc_attr( $is_mono ? $choice['initials'] : Monogram::from_user( $user ) ); ?>" aria-describedby="dsdw-initials-help">
 							<span class="description" id="dsdw-initials-help"><?php esc_html_e( 'One to three characters', 'dsd-profile-pics' ); ?></span>
 						</p>
-						<fieldset>
+						<fieldset class="dsdw-styles">
 							<legend><?php esc_html_e( 'Lettering', 'dsd-profile-pics' ); ?></legend>
 							<?php foreach ( $styles as $style => $name ) : ?>
-								<label class="dsdw-style dsdw-style-<?php echo esc_attr( $style ); ?>"><input type="radio" form="dsdw-avatar-form" name="dsdw-style" value="<?php echo esc_attr( $style ); ?>" autocomplete="off" <?php checked( $is_mono ? $choice['style'] : $look['style'], $style ); ?>> <span><?php echo esc_html( $name ); ?></span></label>
+								<label class="dsdw-style dsdw-style-<?php echo esc_attr( $style ); ?>"><input type="radio" form="dsdw-avatar-form" name="dsdw-style" value="<?php echo esc_attr( $style ); ?>" autocomplete="off" <?php checked( $is_mono ? $choice['style'] : $look['style'], $style ); ?>> <b aria-hidden="true">Aa</b> <span><?php echo esc_html( $name ); ?></span></label>
 							<?php endforeach; ?>
 						</fieldset>
 						<div class="dsdw-swatches" role="group" aria-label="<?php esc_attr_e( 'Color pairs', 'dsd-profile-pics' ); ?>">
@@ -481,7 +503,7 @@ final class Admin {
 							<label for="dsdw-search"><?php esc_html_e( 'Search portraits', 'dsd-profile-pics' ); ?></label><br>
 							<input type="search" id="dsdw-search" class="regular-text" autocomplete="off" placeholder="<?php esc_attr_e( 'glasses, curly, beard', 'dsd-profile-pics' ); ?>">
 						</p>
-						<fieldset class="dsdw-grid">
+						<fieldset class="dsdw-faces dsdw-faces-large">
 							<legend class="screen-reader-text"><?php esc_html_e( 'Portrait', 'dsd-profile-pics' ); ?></legend>
 							<?php foreach ( Portraits::all() as $id => $name ) : ?>
 								<label class="dsdw-portrait" title="<?php echo esc_attr( $name ); ?>">
