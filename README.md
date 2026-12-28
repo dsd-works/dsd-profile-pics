@@ -1,4 +1,6 @@
-# DSD Works Avatar Manager
+![DSD Profile Pics](.github/banner.png)
+
+# DSD Profile Pics – Local Avatars & Gravatar Alternative
 
 A free WordPress plugin that keeps every avatar on your own site. People upload a photo, create a monogram or choose one of twelve portraits. Nothing is requested from Gravatar or any other outside service.
 
@@ -8,21 +10,19 @@ Requires WordPress 6.5 and PHP 8.1 or newer.
 
 ## Install
 
-Build the ZIP, then upload it in your dashboard under Plugins > Add New Plugin > Upload Plugin:
+1. [Download the latest ZIP](https://github.com/dsd-works/avatar-manager/raw/main/downloads/dsd-profile-pics.zip).
+2. In your dashboard, go to Plugins > Add New Plugin > Upload Plugin, choose the ZIP and activate it.
+3. Go to Settings > DSD Profile Pics to choose the default avatar and what people can pick.
 
-```sh
-mkdir -p dist
-./build.sh dsd-works-avatar-manager dist
-```
-
-Default avatars and what people can pick are under Settings > Avatar Manager. Full details, including the shortcode, action and filter for developers, are in [readme.txt](dsd-works-avatar-manager/readme.txt).
+If you have DSD Works Avatar Manager 1.0.0, install and activate DSD Profile Pics first, then deactivate and delete the old plugin. Saved avatars and settings carry over, and [readme.txt](dsd-profile-pics/readme.txt) has the details.
 
 ## What is here
 
-- `dsd-works-avatar-manager/`: the plugin
+- `dsd-profile-pics/`: the plugin. Its [readme.txt](dsd-profile-pics/readme.txt) covers the shortcode, action and filter for developers.
+- `downloads/`: the installable ZIP
 - `tests/`: tests for a disposable WordPress site, described in [tests/README.md](tests/README.md)
-- `build.sh`: builds the installable ZIP
+- `build.sh`: builds the ZIP, with `./build.sh dsd-profile-pics downloads`
 
 ## License
 
-GPL-2.0-or-later. See [LICENSE](LICENSE). The bundled monogram fonts are under the SIL Open Font License 1.1, and [ARTWORK.txt](dsd-works-avatar-manager/ARTWORK.txt) says where the artwork comes from.
+GPL-2.0-or-later. See [LICENSE](LICENSE). The bundled monogram fonts are under the SIL Open Font License 1.1, and [ARTWORK.txt](dsd-profile-pics/ARTWORK.txt) says where the artwork comes from.

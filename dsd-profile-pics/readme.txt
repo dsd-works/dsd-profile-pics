@@ -1,0 +1,97 @@
+=== DSD Profile Pics – Local Avatars & Gravatar Alternative ===
+Contributors: dsdworks
+Tags: avatar, profile picture, gravatar, local avatars, privacy
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 1.1.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Local avatars for every user: upload a photo, create a monogram or choose a portrait. Nothing is requested from Gravatar.
+
+== Description ==
+
+DSD Profile Pics keeps every avatar on your own site. People pick one of three kinds on their profile screen:
+
+* **Upload a photo.** JPEG, PNG or WebP. Drag and zoom to crop it.
+* **Create a monogram.** One to three characters, four lettering styles and any readable color pair.
+* **Choose a portrait.** Twelve illustrated portraits, searchable by description.
+
+The preview changes as they work, and nothing is stored until they save.
+
+= For everyone who has not chosen yet =
+
+New users start with a monogram of their initials. You can change the default to an assigned portrait, one portrait for everyone or a neutral icon. The plugin never guesses anything about a person from their name. Guests who comment without an account get the neutral icon.
+
+= Works with what you have =
+
+The plugin answers WordPress's own avatar functions, so themes, comments, author boxes, user lists and the REST API show local avatars without changes. It adds no scripts or styles to the front end of your site.
+
+= Privacy =
+
+* No avatar request goes to Gravatar or any other outside service.
+* Photos are cropped and saved again, which removes location and camera details. The original file is not kept.
+* Avatars are public: anyone who can see a person's comments, posts or profile can see their avatar.
+* Avatar choices are part of WordPress's personal data export and erasure tools.
+* The plugin collects no usage data.
+
+= For developers =
+
+* Use `get_avatar()`, `get_avatar_url()` and `get_avatar_data()` as usual.
+* Shortcode: `[dsdw_avatar user="current" size="96" alt="" class=""]`. `user` is a user ID, `current` or `author`.
+* Action `dsdw_avatar_changed( $user_id, $choice )` runs after an avatar is saved or reset.
+* Filter `dsdw_avatar_check_files` (default `true`): return `false` when another plugin moves uploads to remote storage.
+
+== Installation ==
+
+1. In your dashboard, go to Plugins > Add New Plugin > Upload Plugin and choose the ZIP file.
+2. Activate DSD Profile Pics.
+3. Go to Settings > DSD Profile Pics to choose the default avatar and what people can pick.
+4. Go to Users > Profile to choose your own avatar.
+
+== Frequently Asked Questions ==
+
+= What happens to my avatars if I deactivate the plugin? =
+
+WordPress goes back to its usual avatars. Everything people saved stays and returns when you activate the plugin again.
+
+= I have DSD Works Avatar Manager 1.0.0. How do I switch? =
+
+Install and activate DSD Profile Pics, then deactivate and delete DSD Works Avatar Manager. Saved avatars and settings carry over. If you turned on the option to remove data in the old plugin's settings, turn it off before you delete it.
+
+= What happens if I delete the plugin? =
+
+Nothing is removed unless you turn on that option in Settings > DSD Profile Pics first.
+
+= Can subscribers upload a photo? =
+
+Yes. They can change their own avatar without access to the Media Library. You can turn photos off in the settings.
+
+= Which letters can a monogram use? =
+
+Latin, Greek and Cyrillic letters, numbers and common symbols. People whose names use another script start with the neutral icon and can type other characters, upload a photo or choose a portrait.
+
+= Does it work on multisite? =
+
+Yes. A user has a separate avatar on each site of the network.
+
+= I still see a Gravatar image. Why? =
+
+A theme or plugin may contain a fixed Gravatar address instead of using WordPress's avatar functions. The plugin cannot change those. WordPress's own About and Credits screens also show the pictures of WordPress contributors.
+
+== Screenshots ==
+
+1. Choosing a portrait on the profile screen.
+2. Creating a monogram.
+3. Cropping a photo.
+4. The settings screen.
+
+== Changelog ==
+
+= 1.1.0 =
+* New name: DSD Profile Pics. It was DSD Works Avatar Manager.
+* Avatars and settings saved with 1.0.0 are kept.
+
+= 1.0.0 =
+* First release.

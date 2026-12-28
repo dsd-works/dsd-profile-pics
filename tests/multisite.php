@@ -1,6 +1,6 @@
 <?php
 // wp eval-file: a user has separate avatars per site and removing them from one site keeps the other.
-use DSDWorks\AvatarManager\{Store,Portraits,Monogram};
+use DSDWorks\ProfilePics\{Store,Portraits,Monogram};
 $ok=function($n,$v){echo ($v?'PASS ':'FAIL ').$n."\n";};
 $u=get_user_by('login','sub')->ID; $two=get_sites(['path'=>'/two/','fields'=>'ids'])[0];
 Store::save($u,['type'=>'portrait','portrait'=>'portrait-02']);
