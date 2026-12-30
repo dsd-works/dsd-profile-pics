@@ -1,4 +1,4 @@
-=== DSD Profile Pics – Local Avatars & Gravatar Alternative ===
+=== DSD Profile Pics – Local Avatars & Profile Pictures ===
 Contributors: idxbydesign
 Tags: avatar, profile picture, gravatar, local avatars, privacy
 Requires at least: 6.5
@@ -8,11 +8,11 @@ Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Local avatars for every user: upload a photo, create a monogram or choose a portrait. Nothing is requested from Gravatar.
+A local alternative to Gravatar: upload a photo, create a monogram or choose a portrait. Every avatar stays on your own site.
 
 == Description ==
 
-DSD Profile Pics keeps every avatar on your own site. People pick one of three kinds on their profile screen:
+DSD Profile Pics is a local alternative to Gravatar for WordPress. It keeps every avatar on your own site, so nobody needs a Gravatar account to have a profile picture. People pick one of three kinds on their profile screen:
 
 * **Upload a photo.** JPEG, PNG or WebP. Drag and zoom to crop it.
 * **Create a monogram.** One to three characters, four lettering styles and any readable color pair.
@@ -35,6 +35,8 @@ The plugin answers WordPress's own avatar functions, so themes, comments, author
 * Avatars are public: anyone who can see a person's comments, posts or profile can see their avatar.
 * Avatar choices are part of WordPress's personal data export and erasure tools.
 * The plugin collects no usage data.
+
+DSD Profile Pics is not affiliated with or endorsed by Gravatar or Automattic.
 
 = For developers =
 

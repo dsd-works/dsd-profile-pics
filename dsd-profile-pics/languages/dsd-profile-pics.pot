@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-28T01:34:06+00:00\n"
-"Project-Id-Version: DSD Profile Pics – Local Avatars & Gravatar Alternative 1.2.0\n"
+"Project-Id-Version: DSD Profile Pics – Local Avatars & Profile Pictures 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dsd-profile-pics\n"
 "X-Domain: dsd-profile-pics\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: dsd-profile-pics.php:3
-msgid "DSD Profile Pics – Local Avatars & Gravatar Alternative"
+msgid "DSD Profile Pics – Local Avatars & Profile Pictures"
 msgstr ""
 
 #. Description of the plugin

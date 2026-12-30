@@ -1,8 +1,8 @@
 ![DSD Profile Pics](.github/banner.png)
 
-# DSD Profile Pics – Local Avatars & Gravatar Alternative
+# DSD Profile Pics – Local Avatars & Profile Pictures
 
-A free WordPress plugin that keeps every avatar on your own site. People upload a photo, create a monogram or choose one of twelve portraits. Nothing is requested from Gravatar or any other outside service.
+A free local alternative to Gravatar for WordPress that keeps every avatar on your own site. People upload a photo, create a monogram or choose one of twelve portraits. Nothing is requested from Gravatar or any other outside service.
 
 New users start with a monogram of their initials, which they can change on their profile screen.
 
