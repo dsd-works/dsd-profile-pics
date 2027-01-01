@@ -12,12 +12,13 @@ const check = ( name, ok, info = '' ) => { if ( ! ok ) bad++; console.log( ( ok 
 	const pick = ( v ) => p.check( `input[name$="[default]"][value="${ v }"]` );
 	const save = async () => { await p.click( '#submit' ); await p.waitForLoadState(); };
 	const everyone = () => p.getAttribute( '.dsdw-pick-art .is-everyone', 'src' );
-	const axe = async () => { await p.addScriptTag( { path: AXE } ); return p.evaluate( async () => ( await window.axe.run( '.wrap' ) ).violations.map( ( x ) => ( { ...x, nodes: x.nodes.filter( ( n ) => 'color-contrast' !== x.id || ! n.html.includes( 'A product by' ) ) } ) ).filter( ( x ) => x.nodes.length ).map( ( x ) => x.id + ': ' + x.nodes[ 0 ].html.slice( 0, 150 ) ) ); };
+	const axe = async () => { await p.addScriptTag( { path: AXE } ); return p.evaluate( async () => ( await window.axe.run( '.wrap' ) ).violations.map( ( x ) => ( { ...x, nodes: x.nodes.filter( ( n ) => 'color-contrast' !== x.id || ! n.html.includes( 'class="dsdw-by"' ) ) } ) ).filter( ( x ) => x.nodes.length ).map( ( x ) => x.id + ': ' + x.nodes[ 0 ].html.slice( 0, 150 ) ) ); };
 	await p.goto( url ); await pick( 'monogram' ); await save();
 	check( 'portrait grid hidden until needed', ! await p.isVisible( '.dsdw-everyone' ) );
 	await p.evaluate( () => document.fonts.ready ); await p.screenshot( { path: SHOTS + '/settings-new.png' } ); await p.setViewportSize( { width: 1360, height: 1700 } ); await p.screenshot( { path: SHOTS + '/settings-full.png' } ); await p.setViewportSize( { width: 1360, height: 1000 } );
-	const credit = p.locator( '.dsdw-credit' ), look = () => credit.evaluate( ( e ) => [ getComputedStyle( e ).opacity, getComputedStyle( e.querySelector( 'img' ) ).filter ].join() );
+	const credit = p.locator( '.dsdw-by' ), look = () => credit.evaluate( ( e ) => [ getComputedStyle( e ).opacity, getComputedStyle( e.querySelector( 'img' ) ).filter ].join() );
 	check( 'credit links to DSD Works in a new window', 'https://dsdworks.com/' === await credit.getAttribute( 'href' ) && '_blank' === await credit.getAttribute( 'target' ) );
+	{ const b = await credit.locator( 'img' ).boundingBox(); check( 'credit logo is 53 by 20', 53 === b.width && 20 === b.height, b ); }
 	check( 'credit is gray and faint at rest', '0.28,grayscale(1)' === await look(), await look() );
 	await credit.hover(); await p.waitForTimeout( 400 ); check( 'credit lights up when pointed at', '1,none' === await look(), await look() );
 	await p.screenshot( { path: SHOTS + '/settings-credit-hover.png' } ); await p.mouse.move( 700, 900 ); await p.waitForTimeout( 400 );
