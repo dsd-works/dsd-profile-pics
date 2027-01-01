@@ -18,8 +18,8 @@ const check = ( name, ok, info = '' ) => { if ( ! ok ) bad++; console.log( ( ok 
 	await p.evaluate( () => document.fonts.ready ); await p.screenshot( { path: SHOTS + '/settings-new.png' } ); await p.setViewportSize( { width: 1360, height: 1700 } ); await p.screenshot( { path: SHOTS + '/settings-full.png' } ); await p.setViewportSize( { width: 1360, height: 1000 } );
 	const credit = p.locator( '.dsdw-by' ), look = () => credit.evaluate( ( e ) => [ getComputedStyle( e ).opacity, getComputedStyle( e.querySelector( 'img' ) ).filter ].join() );
 	check( 'credit links to DSD Works in a new window', 'https://dsdworks.com/' === await credit.getAttribute( 'href' ) && '_blank' === await credit.getAttribute( 'target' ) );
-	{ const b = await credit.locator( 'img' ).boundingBox(); check( 'credit logo is 53 by 20', 53 === b.width && 20 === b.height, b ); }
-	check( 'credit is gray and faint at rest', '0.28,grayscale(1)' === await look(), await look() );
+	{ const b = await credit.locator( 'img' ).boundingBox(); check( 'credit logo is 17 high, in proportion', 17 === b.height && Math.abs( b.width - 44.65 ) < 0.1, b ); }
+	check( 'credit is gray and faint at rest', '0.4,grayscale(1)' === await look(), await look() );
 	await credit.hover(); await p.waitForTimeout( 400 ); check( 'credit lights up when pointed at', '1,none' === await look(), await look() );
 	await p.screenshot( { path: SHOTS + '/settings-credit-hover.png' } ); await p.mouse.move( 700, 900 ); await p.waitForTimeout( 400 );
 	// Axe skips only the contrast of the credit, which is faint on purpose.

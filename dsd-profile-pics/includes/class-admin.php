@@ -105,7 +105,7 @@ final class Admin {
 				<h1><?php esc_html_e( 'DSD Profile Pics', 'dsd-profile-pics' ); ?></h1>
 				<a class="dsdw-by" href="https://dsdworks.com/" target="_blank" rel="noopener">
 					<?php esc_html_e( 'A product by', 'dsd-profile-pics' ); ?>
-					<img src="<?php echo esc_url( plugins_url( 'assets/images/dsd-works-light.png', FILE ) ); ?>" width="53" height="20" alt="DSD Works">
+					<img src="<?php echo esc_url( plugins_url( 'assets/images/dsd-works-light.png', FILE ) ); ?>" width="45" height="17" alt="DSD Works">
 					<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'dsd-profile-pics' ); ?></span>
 				</a>
 			</div>
