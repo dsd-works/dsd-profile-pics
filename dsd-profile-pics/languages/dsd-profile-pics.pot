@@ -8,34 +8,31 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T17:56:58+00:00\n"
-"Project-Id-Version: DSD Profile Pics – Local Avatars & Profile Pictures 1.2.1\n"
+"POT-Creation-Date: 2027-01-01T20:30:08+00:00\n"
+"Project-Id-Version: Profile Pics by DSD Works 1.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dsd-profile-pics\n"
 "X-Domain: dsd-profile-pics\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: dsd-profile-pics.php:3
-msgid "DSD Profile Pics – Local Avatars & Profile Pictures"
-msgstr ""
-
-#. Description of the plugin
-#: dsd-profile-pics.php:4
-msgid "Local avatars for every user: upload a photo, create a monogram or choose a portrait. Nothing is requested from Gravatar or any other outside service."
-msgstr ""
-
-#. Author of the plugin
-#: dsd-profile-pics.php:8
-msgid "DSD Works"
-msgstr ""
-
 #: includes/class-admin.php:59
 #: includes/class-admin.php:60
 #: includes/class-admin.php:105
 #: includes/class-privacy.php:34
 #: includes/class-privacy.php:49
 #: includes/class-privacy.php:120
-msgid "DSD Profile Pics"
+msgid "Profile Pics by DSD Works"
+msgstr ""
+
+#. Description of the plugin
+#: dsd-profile-pics.php:4
+msgid "Local avatars and profile pictures for every user: upload a photo, create a monogram or choose a portrait. Nothing is requested from Gravatar or any other outside service."
+msgstr ""
+
+#. Author of the plugin
+#: dsd-profile-pics.php:8
+msgid "DSD Works"
 msgstr ""
 
 #: includes/class-admin.php:92
@@ -198,7 +195,7 @@ msgstr ""
 #. translators: %s: comma-separated plugin names.
 #: includes/class-admin.php:282
 #, php-format
-msgid "DSD Profile Pics and these plugins both replace avatars, so people may see the wrong one: %s. Keep only one of them active."
+msgid "Profile Pics by DSD Works and these plugins both replace avatars, so people may see the wrong one: %s. Keep only one of them active."
 msgstr ""
 
 #: includes/class-admin.php:294
@@ -210,7 +207,7 @@ msgid "Change the avatar"
 msgstr ""
 
 #: includes/class-admin.php:313
-msgid "Set under Settings > DSD Profile Pics"
+msgid "Set under Settings > Profile Pics by DSD Works"
 msgstr ""
 
 #: includes/class-admin.php:377

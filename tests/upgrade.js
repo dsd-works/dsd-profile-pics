@@ -1,4 +1,4 @@
-// Replaces DSD Works Avatar Manager 1.0.0 with DSD Profile Pics through the dashboard, as a site owner would.
+// Replaces DSD Works Avatar Manager 1.0.0 with Profile Pics by DSD Works through the dashboard, as a site owner would.
 // usage: node upgrade.js BASE_URL OLD_ZIP NEW_ZIP PHOTO [old-first]   (needs users admin, ed and sub, password "pass"; neither plugin installed)
 const { chromium } = require( 'playwright' );
 const fs = require( 'fs' );
@@ -66,7 +66,7 @@ const check = ( name, ok, info = '' ) => { if ( ! ok ) bad++; console.log( ( ok 
 	await same( 'old one deleted' );
 	await p.goto( BASE + `/wp-admin/options-general.php?page=${ N }` );
 	check( 'settings kept', await p.inputValue( 'input[name$="[max_mb]"]' ) === '3' );
-	check( 'new name on the settings screen', await p.textContent( '.wrap h1' ) === 'DSD Profile Pics' );
+	check( 'new name on the settings screen', await p.textContent( '.wrap h1' ) === 'Profile Pics by DSD Works' );
 	await p.goto( BASE + '/wp-admin/plugins.php' );
 	check( 'only the new plugin is left', await p.locator( `tr[data-slug="${ O }"]` ).count() === 0 && await p.locator( `tr.active[data-plugin^="${ N }/"]` ).count() === 1 );
 	check( 'no notice left', await p.locator( '.notice-warning' ).count() === 0 );

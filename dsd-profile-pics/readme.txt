@@ -1,18 +1,18 @@
-=== DSD Profile Pics – Local Avatars & Profile Pictures ===
+=== Profile Pics by DSD Works ===
 Contributors: dsdworks
 Tags: avatar, profile picture, gravatar, local avatars, privacy
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A local alternative to Gravatar: upload a photo, create a monogram or choose a portrait. Every avatar stays on your own site.
+Local avatars and profile pictures without Gravatar: upload a photo, create a monogram or choose a portrait. Everything stays on your own site.
 
 == Description ==
 
-DSD Profile Pics is a local alternative to Gravatar for WordPress. It keeps every avatar on your own site, so nobody needs a Gravatar account to have a profile picture. People pick one of three kinds on their profile screen:
+Profile Pics by DSD Works is a local alternative to Gravatar for WordPress. It keeps avatars and profile pictures on your own site, so nobody needs a Gravatar account to have one. People pick one of three kinds on their profile screen:
 
 * **Upload a photo.** JPEG, PNG or WebP. Drag and zoom to crop it.
 * **Create a monogram.** One to three characters, four lettering styles and any readable color pair.
@@ -36,7 +36,7 @@ The plugin answers WordPress's own avatar functions, so themes, comments, author
 * Avatar choices are part of WordPress's personal data export and erasure tools.
 * The plugin collects no usage data.
 
-DSD Profile Pics is not affiliated with or endorsed by Gravatar or Automattic.
+Profile Pics by DSD Works is not affiliated with or endorsed by Gravatar or Automattic.
 
 = For developers =
 
@@ -48,8 +48,8 @@ DSD Profile Pics is not affiliated with or endorsed by Gravatar or Automattic.
 == Installation ==
 
 1. In your dashboard, go to Plugins > Add New Plugin > Upload Plugin and choose the ZIP file.
-2. Activate DSD Profile Pics.
-3. Go to Settings > DSD Profile Pics to choose the default avatar and what people can pick.
+2. Activate Profile Pics by DSD Works.
+3. Go to Settings > Profile Pics by DSD Works to choose the default avatar and what people can pick.
 4. Go to Users > Profile to choose your own avatar.
 
 == Frequently Asked Questions ==
@@ -60,11 +60,11 @@ WordPress goes back to its usual avatars. Everything people saved stays and retu
 
 = I have DSD Works Avatar Manager 1.0.0. How do I switch? =
 
-Install and activate DSD Profile Pics, then deactivate and delete DSD Works Avatar Manager. Saved avatars and settings carry over. If you turned on the option to remove data in the old plugin's settings, turn it off before you delete it.
+Install and activate Profile Pics by DSD Works, then deactivate and delete DSD Works Avatar Manager. Saved avatars and settings carry over. If you turned on the option to remove data in the old plugin's settings, turn it off before you delete it.
 
 = What happens if I delete the plugin? =
 
-Nothing is removed unless you turn on that option in Settings > DSD Profile Pics first.
+Nothing is removed unless you turn on that option in Settings > Profile Pics by DSD Works first.
 
 = Can subscribers upload a photo? =
 
@@ -90,6 +90,9 @@ A theme or plugin may contain a fixed Gravatar address instead of using WordPres
 4. Choosing what new users start with.
 
 == Changelog ==
+
+= 1.2.2 =
+* New name: Profile Pics by DSD Works. It was DSD Profile Pics. Avatars and settings stay as they are.
 
 = 1.2.1 =
 * The settings screen shows the plugin name on the left and a small DSD Works credit on the right.

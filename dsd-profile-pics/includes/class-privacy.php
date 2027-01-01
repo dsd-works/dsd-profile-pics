@@ -31,7 +31,7 @@ final class Privacy {
 	 */
 	public static function exporters( $exporters ) {
 		$exporters['dsd-profile-pics'] = array(
-			'exporter_friendly_name' => __( 'DSD Profile Pics', 'dsd-profile-pics' ),
+			'exporter_friendly_name' => __( 'Profile Pics by DSD Works', 'dsd-profile-pics' ),
 			'callback'               => array( self::class, 'export' ),
 		);
 
@@ -46,7 +46,7 @@ final class Privacy {
 	 */
 	public static function erasers( $erasers ) {
 		$erasers['dsd-profile-pics'] = array(
-			'eraser_friendly_name' => __( 'DSD Profile Pics', 'dsd-profile-pics' ),
+			'eraser_friendly_name' => __( 'Profile Pics by DSD Works', 'dsd-profile-pics' ),
 			'callback'             => array( self::class, 'erase' ),
 		);
 
@@ -117,7 +117,7 @@ final class Privacy {
 	 */
 	public static function policy(): void {
 		wp_add_privacy_policy_content(
-			__( 'DSD Profile Pics', 'dsd-profile-pics' ),
+			__( 'Profile Pics by DSD Works', 'dsd-profile-pics' ),
 			'<p>' . esc_html__( 'Users can upload a photo, create a monogram or choose a portrait as their avatar. The images are stored on this site and can be seen by anyone who can see the user’s comments, posts or profile. Photos are cropped and saved again, which removes details such as the location where they were taken. No information is sent to an outside avatar service.', 'dsd-profile-pics' ) . '</p>'
 		);
 	}
