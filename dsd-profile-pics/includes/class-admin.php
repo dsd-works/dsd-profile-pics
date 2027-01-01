@@ -56,8 +56,8 @@ final class Admin {
 	 */
 	public static function menu(): void {
 		add_options_page(
-			__( 'DSD Profile Pics', 'dsd-profile-pics' ),
-			__( 'DSD Profile Pics', 'dsd-profile-pics' ),
+			__( 'Profile Pics by DSD Works', 'dsd-profile-pics' ),
+			__( 'Profile Pics by DSD Works', 'dsd-profile-pics' ),
 			'manage_options',
 			self::PAGE,
 			array( self::class, 'settings_page' )
@@ -102,7 +102,7 @@ final class Admin {
 		?>
 		<div class="wrap dsdw-ui dsdw-settings">
 			<div class="dsdw-header">
-				<h1><?php esc_html_e( 'DSD Profile Pics', 'dsd-profile-pics' ); ?></h1>
+				<h1><?php esc_html_e( 'Profile Pics by DSD Works', 'dsd-profile-pics' ); ?></h1>
 				<a class="dsdw-by" href="https://dsdworks.com/" target="_blank" rel="noopener">
 					<?php esc_html_e( 'A product by', 'dsd-profile-pics' ); ?>
 					<img src="<?php echo esc_url( plugins_url( 'assets/images/dsd-works-light.png', FILE ) ); ?>" width="45" height="17" alt="DSD Works">
@@ -279,7 +279,7 @@ final class Admin {
 		if ( $names ) {
 			echo '<div class="notice notice-warning"><p>';
 			/* translators: %s: comma-separated plugin names. */
-			printf( esc_html__( 'DSD Profile Pics and these plugins both replace avatars, so people may see the wrong one: %s. Keep only one of them active.', 'dsd-profile-pics' ), esc_html( implode( ', ', $names ) ) );
+			printf( esc_html__( 'Profile Pics by DSD Works and these plugins both replace avatars, so people may see the wrong one: %s. Keep only one of them active.', 'dsd-profile-pics' ), esc_html( implode( ', ', $names ) ) );
 			echo '</p></div>';
 		}
 	}
@@ -310,7 +310,7 @@ final class Admin {
 	 * @return array<string, string>
 	 */
 	public static function avatar_defaults(): array {
-		return array( (string) get_option( 'avatar_default', 'mystery' ) => __( 'Set under Settings > DSD Profile Pics', 'dsd-profile-pics' ) );
+		return array( (string) get_option( 'avatar_default', 'mystery' ) => __( 'Set under Settings > Profile Pics by DSD Works', 'dsd-profile-pics' ) );
 	}
 
 	/**
