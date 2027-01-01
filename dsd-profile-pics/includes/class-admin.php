@@ -102,8 +102,11 @@ final class Admin {
 		?>
 		<div class="wrap dsdw-ui dsdw-settings">
 			<div class="dsdw-header">
-				<img src="<?php echo esc_url( plugins_url( 'assets/images/dsd-works.png', FILE ) ); ?>" width="105" height="40" alt="DSD Works">
 				<h1><?php esc_html_e( 'DSD Profile Pics', 'dsd-profile-pics' ); ?></h1>
+				<a class="dsdw-credit" href="https://dsdworks.com/" target="_blank" rel="noopener">
+					<span><?php esc_html_e( 'A product by', 'dsd-profile-pics' ); ?></span>
+					<img src="<?php echo esc_url( plugins_url( 'assets/images/dsd-works-light.png', FILE ) ); ?>" width="68" height="26" alt="<?php esc_attr_e( 'DSD Works (opens in a new window)', 'dsd-profile-pics' ); ?>">
+				</a>
 			</div>
 			<hr class="wp-header-end">
 
