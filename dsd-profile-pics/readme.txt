@@ -4,7 +4,7 @@ Tags: avatar, profile picture, gravatar, local avatars, privacy
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,9 @@ A theme or plugin may contain a fixed Gravatar address instead of using WordPres
 4. Choosing what new users start with.
 
 == Changelog ==
+
+= 1.2.3 =
+* On the settings screen, "by DSD Works" is a quarter of the size of the plugin name.
 
 = 1.2.2 =
 * New name: Profile Pics by DSD Works. It was DSD Profile Pics. Avatars and settings stay as they are.

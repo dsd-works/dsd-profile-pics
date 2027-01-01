@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T20:30:08+00:00\n"
-"Project-Id-Version: Profile Pics by DSD Works 1.2.2\n"
+"POT-Creation-Date: 2027-01-01T23:48:26+00:00\n"
+"Project-Id-Version: Profile Pics by DSD Works 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dsd-profile-pics\n"
 "X-Domain: dsd-profile-pics\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -18,7 +18,6 @@ msgstr ""
 #: dsd-profile-pics.php:3
 #: includes/class-admin.php:59
 #: includes/class-admin.php:60
-#: includes/class-admin.php:105
 #: includes/class-privacy.php:34
 #: includes/class-privacy.php:49
 #: includes/class-privacy.php:120
@@ -92,6 +91,14 @@ msgstr ""
 
 #: includes/class-admin.php:100
 msgid "Illustrated faces, searchable by description."
+msgstr ""
+
+#: includes/class-admin.php:105
+msgid "Profile Pics"
+msgstr ""
+
+#: includes/class-admin.php:105
+msgid "by DSD Works"
 msgstr ""
 
 #: includes/class-admin.php:107

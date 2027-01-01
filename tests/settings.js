@@ -16,6 +16,7 @@ const check = ( name, ok, info = '' ) => { if ( ! ok ) bad++; console.log( ( ok 
 	await p.goto( url ); await pick( 'monogram' ); await save();
 	check( 'portrait grid hidden until needed', ! await p.isVisible( '.dsdw-everyone' ) );
 	await p.evaluate( () => document.fonts.ready ); await p.screenshot( { path: SHOTS + '/settings-new.png' } ); await p.setViewportSize( { width: 1360, height: 1700 } ); await p.screenshot( { path: SHOTS + '/settings-full.png' } ); await p.setViewportSize( { width: 1360, height: 1000 } );
+	check( 'the name is whole, with "by DSD Works" at a quarter of its size', 'Profile Pics by DSD Works' === await p.textContent( '.wrap h1' ) && 0.25 === await p.locator( '.wrap h1' ).evaluate( ( e ) => parseFloat( getComputedStyle( e.firstElementChild ).fontSize ) / parseFloat( getComputedStyle( e ).fontSize ) ) );
 	const credit = p.locator( '.dsdw-by' ), look = () => credit.evaluate( ( e ) => [ getComputedStyle( e ).opacity, getComputedStyle( e.querySelector( 'img' ) ).filter ].join() );
 	check( 'credit links to DSD Works in a new window', 'https://dsdworks.com/' === await credit.getAttribute( 'href' ) && '_blank' === await credit.getAttribute( 'target' ) );
 	{ const b = await credit.locator( 'img' ).boundingBox(); check( 'credit logo is 17 high, in proportion', 17 === b.height && Math.abs( b.width - 44.65 ) < 0.1, b ); }
