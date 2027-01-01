@@ -102,7 +102,7 @@ final class Admin {
 		?>
 		<div class="wrap dsdw-ui dsdw-settings">
 			<div class="dsdw-header">
-				<h1><?php esc_html_e( 'Profile Pics by DSD Works', 'dsd-profile-pics' ); ?></h1>
+				<h1><?php esc_html_e( 'Profile Pics', 'dsd-profile-pics' ); ?> <span><?php esc_html_e( 'by DSD Works', 'dsd-profile-pics' ); ?></span></h1>
 				<a class="dsdw-by" href="https://dsdworks.com/" target="_blank" rel="noopener">
 					<?php esc_html_e( 'A product by', 'dsd-profile-pics' ); ?>
 					<img src="<?php echo esc_url( plugins_url( 'assets/images/dsd-works-light.png', FILE ) ); ?>" width="45" height="17" alt="DSD Works">
